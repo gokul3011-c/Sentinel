@@ -1,0 +1,318 @@
+{
+  "tp": 370,
+  "tn": 466,
+  "fp": 14,
+  "fn": 50,
+  "count": 900,
+  "accuracy": 0.9288888888888889,
+  "precision": 0.9635416666666666,
+  "recall": 0.8809523809523809,
+  "f1": 0.9203980099502488,
+  "average_precision": 0.9573673017837178,
+  "scenarios": {
+    "Routine": 380,
+    "Travel": 60,
+    "Large purchase": 40,
+    "Compromised device": 160,
+    "Rapid transfers": 160,
+    "Value spike": 100
+  },
+  "false_positive_rate": 0.029166666666666667,
+  "per_thousand": 426.6666666666667,
+  "runs": [
+    {
+      "seed": 9100,
+      "tp": 73,
+      "tn": 93,
+      "fp": 3,
+      "fn": 11,
+      "count": 180,
+      "accuracy": 0.9222222222222223,
+      "precision": 0.9605263157894737,
+      "recall": 0.8690476190476191,
+      "f1": 0.9125,
+      "average_precision": 0.9504621890250342,
+      "scenarios": {
+        "Routine": 76,
+        "Travel": 12,
+        "Large purchase": 8,
+        "Compromised device": 32,
+        "Rapid transfers": 32,
+        "Value spike": 20
+      },
+      "false_positive_rate": 0.03125,
+      "per_thousand": 422.22222222222223
+    },
+    {
+      "seed": 9200,
+      "tp": 72,
+      "tn": 95,
+      "fp": 1,
+      "fn": 12,
+      "count": 180,
+      "accuracy": 0.9277777777777778,
+      "precision": 0.9863013698630136,
+      "recall": 0.8571428571428571,
+      "f1": 0.9171974522292994,
+      "average_precision": 0.957289574391418,
+      "scenarios": {
+        "Routine": 76,
+        "Travel": 12,
+        "Large purchase": 8,
+        "Compromised device": 32,
+        "Rapid transfers": 32,
+        "Value spike": 20
+      },
+      "false_positive_rate": 0.010416666666666666,
+      "per_thousand": 405.55555555555554
+    },
+    {
+      "seed": 9300,
+      "tp": 73,
+      "tn": 92,
+      "fp": 4,
+      "fn": 11,
+      "count": 180,
+      "accuracy": 0.9166666666666666,
+      "precision": 0.948051948051948,
+      "recall": 0.8690476190476191,
+      "f1": 0.906832298136646,
+      "average_precision": 0.9546612730033857,
+      "scenarios": {
+        "Routine": 76,
+        "Travel": 12,
+        "Large purchase": 8,
+        "Compromised device": 32,
+        "Rapid transfers": 32,
+        "Value spike": 20
+      },
+      "false_positive_rate": 0.041666666666666664,
+      "per_thousand": 427.77777777777777
+    },
+    {
+      "seed": 9400,
+      "tp": 75,
+      "tn": 92,
+      "fp": 4,
+      "fn": 9,
+      "count": 180,
+      "accuracy": 0.9277777777777778,
+      "precision": 0.9493670886075949,
+      "recall": 0.8928571428571429,
+      "f1": 0.9202453987730062,
+      "average_precision": 0.9569187613175306,
+      "scenarios": {
+        "Routine": 76,
+        "Travel": 12,
+        "Large purchase": 8,
+        "Compromised device": 32,
+        "Rapid transfers": 32,
+        "Value spike": 20
+      },
+      "false_positive_rate": 0.041666666666666664,
+      "per_thousand": 438.8888888888889
+    },
+    {
+      "seed": 9500,
+      "tp": 77,
+      "tn": 94,
+      "fp": 2,
+      "fn": 7,
+      "count": 180,
+      "accuracy": 0.95,
+      "precision": 0.9746835443037974,
+      "recall": 0.9166666666666666,
+      "f1": 0.9447852760736196,
+      "average_precision": 0.967413055705045,
+      "scenarios": {
+        "Routine": 76,
+        "Travel": 12,
+        "Large purchase": 8,
+        "Compromised device": 32,
+        "Rapid transfers": 32,
+        "Value spike": 20
+      },
+      "false_positive_rate": 0.020833333333333332,
+      "per_thousand": 438.8888888888889
+    }
+  ],
+  "model_ap": 0.663826887509992,
+  "thresholds": [
+    {
+      "threshold": 35,
+      "tp": 388,
+      "tn": 375,
+      "fp": 105,
+      "fn": 32,
+      "count": 900,
+      "accuracy": 0.8477777777777777,
+      "precision": 0.7870182555780934,
+      "recall": 0.9238095238095239,
+      "f1": 0.8499452354874042,
+      "average_precision": 0.9573673017837178,
+      "scenarios": {
+        "Routine": 380,
+        "Travel": 60,
+        "Large purchase": 40,
+        "Compromised device": 160,
+        "Rapid transfers": 160,
+        "Value spike": 100
+      },
+      "false_positive_rate": 0.21875,
+      "per_thousand": 547.7777777777778
+    },
+    {
+      "threshold": 50,
+      "tp": 376,
+      "tn": 427,
+      "fp": 53,
+      "fn": 44,
+      "count": 900,
+      "accuracy": 0.8922222222222222,
+      "precision": 0.8764568764568764,
+      "recall": 0.8952380952380953,
+      "f1": 0.8857479387514723,
+      "average_precision": 0.9573673017837178,
+      "scenarios": {
+        "Routine": 380,
+        "Travel": 60,
+        "Large purchase": 40,
+        "Compromised device": 160,
+        "Rapid transfers": 160,
+        "Value spike": 100
+      },
+      "false_positive_rate": 0.11041666666666666,
+      "per_thousand": 476.6666666666667
+    },
+    {
+      "threshold": 60,
+      "tp": 370,
+      "tn": 463,
+      "fp": 17,
+      "fn": 50,
+      "count": 900,
+      "accuracy": 0.9255555555555556,
+      "precision": 0.9560723514211886,
+      "recall": 0.8809523809523809,
+      "f1": 0.9169764560099133,
+      "average_precision": 0.9573673017837178,
+      "scenarios": {
+        "Routine": 380,
+        "Travel": 60,
+        "Large purchase": 40,
+        "Compromised device": 160,
+        "Rapid transfers": 160,
+        "Value spike": 100
+      },
+      "false_positive_rate": 0.035416666666666666,
+      "per_thousand": 430.0
+    },
+    {
+      "threshold": 70,
+      "tp": 370,
+      "tn": 466,
+      "fp": 14,
+      "fn": 50,
+      "count": 900,
+      "accuracy": 0.9288888888888889,
+      "precision": 0.9635416666666666,
+      "recall": 0.8809523809523809,
+      "f1": 0.9203980099502488,
+      "average_precision": 0.9573673017837178,
+      "scenarios": {
+        "Routine": 380,
+        "Travel": 60,
+        "Large purchase": 40,
+        "Compromised device": 160,
+        "Rapid transfers": 160,
+        "Value spike": 100
+      },
+      "false_positive_rate": 0.029166666666666667,
+      "per_thousand": 426.6666666666667
+    },
+    {
+      "threshold": 80,
+      "tp": 162,
+      "tn": 480,
+      "fp": 0,
+      "fn": 258,
+      "count": 900,
+      "accuracy": 0.7133333333333334,
+      "precision": 1.0,
+      "recall": 0.38571428571428573,
+      "f1": 0.5567010309278351,
+      "average_precision": 0.9573673017837178,
+      "scenarios": {
+        "Routine": 380,
+        "Travel": 60,
+        "Large purchase": 40,
+        "Compromised device": 160,
+        "Rapid transfers": 160,
+        "Value spike": 100
+      },
+      "false_positive_rate": 0.0,
+      "per_thousand": 180.0
+    },
+    {
+      "threshold": 90,
+      "tp": 0,
+      "tn": 480,
+      "fp": 0,
+      "fn": 420,
+      "count": 900,
+      "accuracy": 0.5333333333333333,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "average_precision": 0.9573673017837178,
+      "scenarios": {
+        "Routine": 380,
+        "Travel": 60,
+        "Large purchase": 40,
+        "Compromised device": 160,
+        "Rapid transfers": 160,
+        "Value spike": 100
+      },
+      "false_positive_rate": 0.0,
+      "per_thousand": 0.0
+    }
+  ],
+  "breakdown": [
+    {
+      "scenario": "Routine",
+      "positive": false,
+      "total": 380,
+      "referred": 0
+    },
+    {
+      "scenario": "Travel",
+      "positive": false,
+      "total": 60,
+      "referred": 2
+    },
+    {
+      "scenario": "Large purchase",
+      "positive": false,
+      "total": 40,
+      "referred": 12
+    },
+    {
+      "scenario": "Compromised device",
+      "positive": true,
+      "total": 160,
+      "referred": 160
+    },
+    {
+      "scenario": "Rapid transfers",
+      "positive": true,
+      "total": 160,
+      "referred": 118
+    },
+    {
+      "scenario": "Value spike",
+      "positive": true,
+      "total": 100,
+      "referred": 92
+    }
+  ]
+}

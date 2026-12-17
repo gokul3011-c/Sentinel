@@ -1,0 +1,429 @@
+dialog.wide:has(.assessGrid) {
+  width: min(912px, 96vw);
+}
+.detail:has(.assessGrid) {
+  padding-top: 3px;
+}
+.riskTools,
+.transferHead,
+.trustRow,
+.caseState,
+.pairs > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.riskTools {
+  margin: 2px 0 15px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.riskTools > small {
+  margin-right: auto;
+}
+.riskTools .outline,
+.caseLink {
+  height: 35px;
+  font-size: 12px;
+  padding: 0 12px;
+  border-radius: 10px;
+}
+.caseLink,
+.transferHead > span {
+  background: var(--soft);
+  color: var(--accent);
+  border: 1px solid var(--line);
+}
+.caseLink:hover {
+  border-color: var(--accent);
+}
+.assessGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  align-items: stretch;
+}
+.assessmentCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 21px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+}
+.transferHead > span {
+  padding: 11px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+}
+.transferHead strong {
+  display: block;
+  font-size: 30px;
+  letter-spacing: -0.9px;
+  margin: 4px 0 0;
+}
+.transferHead > div small,
+.trustRow small,
+.indicators small {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 10.5px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 3px;
+}
+.pairs {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  font-size: 13px;
+}
+.pairs dt,
+.caseState > span:first-child {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.pairs dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.trustRow,
+.indicators > div,
+.rechecked {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--tint);
+  padding: 11px 13px;
+}
+.rechecked {
+  margin-bottom: 14px;
+}
+.caseState,
+.rechecked p {
+  font-size: 13px;
+}
+.gauge {
+  align-self: center;
+  text-align: center;
+  max-width: 263px;
+  width: 100%;
+  padding: 0 5px;
+}
+.gauge svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.gauge text {
+  fill: var(--muted);
+  font-size: 12px;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+.gauge .gaugeValue {
+  font-size: 51px;
+  letter-spacing: -2px;
+  font-weight: 550;
+  fill: color-mix(in srgb, var(--tone) 72%, var(--text));
+}
+.gauge .gaugeLabel {
+  font-size: 12px;
+  letter-spacing: 2.4px;
+  font-weight: 600;
+}
+.gauge .pill {
+  padding: 6px 13px;
+  margin-top: 3px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.liveArc {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tone) 42%, transparent));
+  animation: drawScore 0.72s cubic-bezier(0.2, 0.6, 0.35, 1);
+}
+@keyframes drawScore {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liveArc {
+    animation: none;
+  }
+}
+.indicators {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.indicators b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.indicators > div:nth-child(-n + 2) b {
+  color: var(--accent);
+}
+.baseline {
+  margin: 15px 0;
+}
+.baseline .pairs {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.baseline .pairs > div {
+  display: grid;
+  gap: 4px;
+}
+.baseline .pairs dd {
+  text-align: left;
+  font-size: 17px;
+}
+.baseline details {
+  font-size: 12px;
+}
+:root[data-theme="dark"] dialog.wide:has(.assessGrid) {
+  background: #081324;
+}
+:root[data-theme="dark"] .assessmentCard {
+  background: linear-gradient(135deg, #0c1b30, #0a1529);
+  border-color: #21324f;
+}
+:root[data-theme="dark"] :is(.trustRow, .indicators > div) {
+  background: #101d32;
+  border-color: #24324a;
+}
+:root[data-theme="dark"] .indicators > div:nth-child(-n + 2) b {
+  color: #42d5c3;
+}
+:root[data-theme="dark"] :is(.caseLink, .transferHead > span) {
+  background: #0d293b;
+  color: #6edafa;
+  border-color: #164764;
+}
+:root[data-theme="dark"] .liveArc {
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--tone) 65%, transparent));
+}
+@media (max-width: 720px) {
+  .assessGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scoreCard {
+    grid-row: 1;
+  }
+  .assessmentCard {
+    padding: 16px;
+  }
+  .riskTools {
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  .riskTools > small {
+    width: 100%;
+    margin: 0 0 5px;
+  }
+  .riskTools .outline,
+  .caseLink {
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 11px;
+  }
+  .baseline .pairs {
+    grid-template-columns: 1fr;
+  }
+  .baseline .pairs > div {
+    display: flex;
+  }
+  .baseline .pairs dd {
+    font-size: 14px;
+    text-align: right;
+  }
+  .indicators > div {
+    padding: 9px;
+  }
+  .indicators small,
+  .transferHead > small {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+  .indicators b {
+    font-size: 13px;
+  }
+  .transferHead strong {
+    font-size: 26px;
+  }
+  .transferHead h3 {
+    font-size: 14px;
+  }
+  .detail:has(.assessGrid) .tabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+}
+.breakdown {
+  margin: 16px 0;
+  gap: 14px;
+  font-size: 13px;
+}
+.breakdown .transferHead {
+  flex-wrap: wrap;
+}
+.breakdown .riskMath {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.riskMath span {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  background: var(--tint);
+  border-radius: 9px;
+  padding: 11px;
+}
+.riskMath b {
+  font-size: 18px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.riskMath span:last-child b {
+  color: color-mix(in srgb, var(--tone) 58%, var(--text));
+}
+.pointsTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  justify-content: space-between;
+}
+.pointsTitle span,
+.pointsTitle strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pointsTitle span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.factorBar {
+  margin: 8px 0;
+  height: 7px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--line);
+}
+.factorBar i {
+  display: block;
+  height: 100%;
+  background: var(--tone);
+  border-radius: 8px;
+}
+.breakdown small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.breakdown .factor {
+  padding: 12px 0;
+}
+.breakdown .factor:first-child {
+  padding-top: 0;
+}
+.breakdown .factor:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.ruleList {
+  background: var(--tint);
+  border-radius: 10px;
+  padding: 15px;
+}
+.ruleList p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+.ruleList > div {
+  margin-top: 12px;
+}
+.priorityScale > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 6px;
+  padding: 7px;
+  align-items: center;
+}
+.priorityScale > div[aria-hidden] {
+  grid-template-columns: 35fr 35fr 20fr 10fr;
+  gap: 3px;
+  padding: 12px 0;
+}
+.priorityScale i {
+  display: inline-block;
+  border-radius: 5px;
+  height: 8px;
+}
+.priorityScale b i {
+  width: 8px;
+  margin-right: 6px;
+}
+.priorityScale span:last-child {
+  text-align: right;
+}
+.priorityActive {
+  border-radius: 7px;
+  background: var(--soft);
+  font-weight: 650;
+}
+.exampleHead {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  align-items: center;
+  gap: 16px;
+}
+.exampleHead strong {
+  font-size: 28px;
+}
+.exampleHead p {
+  line-height: 1.55;
+}
+@media (max-width: 540px) {
+  .breakdown {
+    padding: 12px;
+  }
+  .breakdown .riskMath {
+    grid-template-columns: 1fr;
+  }
+  .riskMath span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+  }
+  .riskMath b {
+    font-size: 14px;
+  }
+  .priorityScale > div {
+    font-size: 11px;
+    padding: 7px 2px;
+    grid-template-columns: 1fr 1fr 1.25fr;
+  }
+  .exampleHead {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+  .exampleHead .gauge {
+    width: 165px;
+  }
+  .exampleHead strong {
+    font-size: 21px;
+  }
+  .pointsTitle {
+    font-size: 12px;
+  }
+}

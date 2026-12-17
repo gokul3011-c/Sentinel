@@ -1,0 +1,258 @@
+.alertBanner,
+.queueHead,
+.queueFilters,
+.noticeEntry,
+.queueItem,
+.appealLink,
+.caseTickets .row,
+.caseDecision .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.alertBanner {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 17px 20px;
+  flex-wrap: wrap;
+}
+.alertBanner > svg {
+  color: var(--warn);
+}
+.alertBanner > div {
+  flex: 1;
+  min-width: 160px;
+}
+.alertBanner p,
+.requestNote p,
+.caseDecision p {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.referral > svg {
+  color: var(--accent);
+}
+.inboxButton {
+  position: relative;
+}
+.inboxButton span {
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  background: #cb314e;
+  color: white;
+  font-size: 10px;
+  border-radius: 12px;
+  padding: 2px 5px;
+}
+.noticeEntry {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.noticeEntry small,
+.queueItem small {
+  display: block;
+  margin-top: 5px;
+}
+.noticeEntry em {
+  font-style: normal;
+  color: var(--accent);
+  font-size: 12px;
+  margin-left: 9px;
+}
+.noticeEntry:hover,
+.queueItem:hover {
+  background: var(--tint);
+}
+.appealForm .consent {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.consent input {
+  accent-color: var(--blue);
+  height: 18px;
+  width: 18px;
+}
+.appealForm .primary {
+  width: 100%;
+}
+.appealLink {
+  grid-column: 1/-1;
+  justify-self: end;
+  gap: 5px;
+  font-size: 12px;
+}
+.payLine:has(.appealLink) {
+  row-gap: 10px;
+  background: color-mix(in srgb, var(--tint) 50%, var(--surface));
+}
+.caseTickets {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.requestNote,
+.caseDecision,
+.decisionReceipt {
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  border-radius: 12px;
+}
+.requestNote blockquote {
+  margin: 12px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  white-space: pre-wrap;
+}
+.requestNote > b:last-child {
+  display: block;
+  color: var(--accent);
+  font-size: 13px;
+  margin-top: 6px;
+}
+.caseDecision {
+  margin: 12px 0 18px;
+  gap: 9px;
+}
+.caseDecision textarea {
+  min-height: 68px;
+  width: 100%;
+}
+.caseDecision .row {
+  gap: 8px;
+}
+.detail .decisionReceipt {
+  font-size: 13px;
+  background: var(--good-bg);
+  color: var(--good);
+  margin-bottom: 14px;
+}
+.detail .full {
+  margin: 0 0 14px;
+}
+.detail > p + .riskTools {
+  margin-top: 12px;
+}
+.queueHead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+.queueFilters {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.queueFilters button {
+  background: var(--tint);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 13px;
+}
+.queueFilters button[aria-pressed="true"],
+.Escalated {
+  background: var(--soft);
+  color: var(--accent);
+}
+.Appealed {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.queueItem {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1.3fr 1.3fr 1fr auto;
+  gap: 12px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding: 18px 20px;
+}
+.queueRef b {
+  color: var(--accent);
+}
+.queueItem > strong {
+  text-align: right;
+}
+.demoPick {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.demoPick select {
+  width: 100%;
+  padding: 7px 8px;
+  font-size: 12px;
+  color: var(--text);
+}
+@media (max-width: 760px) {
+  .queueItem {
+    grid-template-columns: 1fr 1fr;
+    font-size: 13px;
+    padding: 14px;
+  }
+  .queueItem > svg {
+    display: none;
+  }
+  .queueItem .person {
+    justify-self: end;
+  }
+  .queueItem .avatar {
+    display: none;
+  }
+  .queueItem .requestType {
+    grid-column: 1/2;
+  }
+  .queueHead {
+    padding: 15px;
+  }
+  .queueFilters button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .caseDecision .row button {
+    flex: 1 1 126px;
+  }
+  .alertBanner {
+    padding: 14px;
+    gap: 9px;
+  }
+  .alertBanner button {
+    width: 100%;
+  }
+  .personalTop .row {
+    gap: 6px;
+  }
+}
+@media (max-width: 400px) {
+  .personalTop .brand {
+    font-size: 17px;
+    gap: 4px;
+  }
+  .personalTop .brand svg {
+    width: 26px;
+  }
+  .personalTop > div {
+    padding-inline: 12px;
+  }
+  .personalTop .row {
+    gap: 4px;
+  }
+  .personalTop .outline {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+}
