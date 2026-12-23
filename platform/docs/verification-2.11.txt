@@ -1,0 +1,143 @@
+=== fbuild ===
+
+> sentinel-bfi@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1761 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                             0.53 kB │ gzip:   0.34 kB
+dist/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2   18.23 kB
+dist/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2       36.93 kB
+dist/assets/index-D148eLEi.css                             63.24 kB │ gzip:  14.98 kB
+dist/assets/index-CwFGyOoH.js                             335.01 kB │ gzip: 103.64 kB
+✓ built in 5.84s
+=== unit4 ===
+lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_admin_revokes_sessions (test_api.Api.test_admin_revokes_sessions) ... ok
+test_archived_score (test_api.Api.test_archived_score) ... ok
+test_atomic_json_import (test_api.Api.test_atomic_json_import) ... ok
+test_auth (test_api.Api.test_auth) ... ok
+test_case_reconciliation (test_api.Api.test_case_reconciliation) ... ok
+test_concurrent_retry (test_api.Api.test_concurrent_retry) ... ok
+test_customer_scope (test_api.Api.test_customer_scope) ... ok
+test_escalation_manager_authority (test_api.Api.test_escalation_manager_authority) ... ok
+test_example_read_only (test_api.Api.test_example_read_only) ... ok
+test_expired_session (test_api.Api.test_expired_session) ... ok
+test_extra_accounts (test_api.Api.test_extra_accounts) ... ok
+test_fraud_notification_and_appeal (test_api.Api.test_fraud_notification_and_appeal) ... ok
+test_imports (test_api.Api.test_imports) ... ok
+test_invalid_files (test_api.Api.test_invalid_files) ... ok
+test_lifecycle (test_api.Api.test_lifecycle) ... ok
+test_manager_access (test_api.Api.test_manager_access) ... ok
+test_manager_fraud_can_be_appealed_once (test_api.Api.test_manager_fraud_can_be_appealed_once) ... ok
+test_persisted_counts (test_api.Api.test_persisted_counts) ... ok
+test_rate_limit (test_api.Api.test_rate_limit) ... ok
+test_recheck_and_baseline (test_api.Api.test_recheck_and_baseline) ... ok
+test_routing_boundaries (test_api.Api.test_routing_boundaries) ... ok
+test_separate_portals (test_api.Api.test_separate_portals) ... ok
+test_validation (test_api.Api.test_validation) ... ok
+test_agent_failure_and_retry (test_care.Care.test_agent_failure_and_retry) ... ok
+test_batch_crosses_second_boundary (test_care.Care.test_batch_crosses_second_boundary) ... ok
+test_manager_experiment (test_care.Care.test_manager_experiment) ... ok
+test_preferences_and_sessions (test_care.Care.test_preferences_and_sessions) ... ok
+test_replay_checkpoints (test_care.Care.test_replay_checkpoints) ... ok
+test_report_and_evidence (test_care.Care.test_report_and_evidence) ... ok
+test_report_versions_and_plans (test_care.Care.test_report_versions_and_plans) ... ok
+test_security_context_and_limits (test_care.Care.test_security_context_and_limits) ... ok
+test_specialist_and_alerts (test_care.Care.test_specialist_and_alerts) ... ok
+test_statement (test_care.Care.test_statement) ... ok
+test_bands (test_engine.Contract.test_bands) ... ok
+test_bursts (test_engine.Contract.test_bursts) ... ok
+test_capabilities (test_engine.Contract.test_capabilities) ... ok
+test_extreme_amount (test_engine.Contract.test_extreme_amount) ... ok
+test_formula (test_engine.Contract.test_formula) ... ok
+test_frequency (test_engine.Contract.test_frequency) ... ok
+test_investigation_selects_checks (test_engine.Contract.test_investigation_selects_checks) ... ok
+test_missing_signal (test_engine.Contract.test_missing_signal) ... ok
+test_network_reference (test_engine.Contract.test_network_reference) ... ok
+test_normal (test_engine.Contract.test_normal) ... ok
+test_reproducible (test_engine.Contract.test_reproducible) ... ok
+test_shared_device (test_engine.Contract.test_shared_device) ... ok
+test_takeover (test_engine.Contract.test_takeover) ... ok
+test_watchlist (test_engine.Contract.test_watchlist) ... ok
+test_assessment (test_history.PersonalRisk.test_assessment) ... ok
+test_baseline_distribution (test_history.PersonalRisk.test_baseline_distribution) ... ok
+test_cold_start (test_history.PersonalRisk.test_cold_start) ... ok
+test_counts_and_recency (test_history.PersonalRisk.test_counts_and_recency) ... ok
+test_customer_median_and_exclusions (test_history.PersonalRisk.test_customer_median_and_exclusions) ... ok
+test_evaluation_with_timed_history (test_history.PersonalRisk.test_evaluation_with_timed_history) ... ok
+test_personal_rate (test_history.PersonalRisk.test_personal_rate) ... ok
+test_review_reason_and_simultaneous_rules (test_history.PersonalRisk.test_review_reason_and_simultaneous_rules) ... ok
+test_window_boundaries (test_history.PersonalRisk.test_window_boundaries) ... ok
+test_archive_channel (test_payments.Payments.test_archive_channel) ... ok
+test_concurrent_existing_payment (test_payments.Payments.test_concurrent_existing_payment) ... ok
+test_decline_and_privacy (test_payments.Payments.test_decline_and_privacy) ... ok
+test_import_boundaries (test_payments.Payments.test_import_boundaries) ... ok
+test_mapping (test_payments.Payments.test_mapping) ... ok
+test_mixed_import (test_payments.Payments.test_mixed_import) ... ok
+test_reject (test_payments.Payments.test_reject) ... ok
+test_transfer (test_payments.Payments.test_transfer) ... ok
+test_burst_uses_cumulative_amount (test_policy.SixFactors.test_burst_uses_cumulative_amount) ... ok
+test_cutoff_matrix (test_policy.SixFactors.test_cutoff_matrix) ... ok
+test_diagnostics_do_not_add_weight (test_policy.SixFactors.test_diagnostics_do_not_add_weight) ... ok
+test_example (test_policy.SixFactors.test_example) ... ok
+test_familiar_payee_does_not_disable_takeover (test_policy.SixFactors.test_familiar_payee_does_not_disable_takeover) ... ok
+test_gap_and_count_independent (test_policy.SixFactors.test_gap_and_count_independent) ... ok
+test_hourly_spend_and_new_payee (test_policy.SixFactors.test_hourly_spend_and_new_payee) ... ok
+test_timing_ceiling (test_policy.SixFactors.test_timing_ceiling) ... ok
+test_trusted_recipient_and_local_time (test_policy.SixFactors.test_trusted_recipient_and_local_time) ... ok
+test_weighted_boundaries (test_policy.SixFactors.test_weighted_boundaries) ... ok
+test_baseline_replay (test_research.Offline.test_baseline_replay) ... ok
+test_policy_configuration (test_research.Offline.test_policy_configuration) ... ok
+test_rebuild_and_roundtrip (test_research.Offline.test_rebuild_and_roundtrip) ... ok
+test_split_features (test_research.Offline.test_split_features) ... ok
+test_missing_secret (test_storage.Deployment.test_missing_secret) ... ok
+test_protected (test_storage.Deployment.test_protected) ... ok
+test_reopen_and_rollback (test_storage.Deployment.test_reopen_and_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 81 tests in 92.730s
+
+OK
+=== browser3 ===
+Manager passed
+Employee passed
+Customer passed
+Administrator passed: audit, suspend, reactivate
+=== journey4 ===
+Chromium 156.0.8078.79
+PASS responsive transactions [320, 375, 425, 740, 741, 768, 1024, 1440]
+PASS filters statement report keyboard reduced-motion
+PASS responsive tickets [320, 375, 425, 740, 741, 768, 1024, 1440]
+PASS responsive employee [320, 375, 425, 740, 741, 768, 1024, 1440]
+PASS versions export team alerts information evidence resolution isolation
+PASS responsive profile [320, 375, 425, 740, 741, 768, 1024, 1440]
+PASS responsive security [320, 375, 425, 740, 741, 768, 1024, 1440]
+PASS preferences recognition verification report revocation alerts
+PASS loading sanitized failure retry
+PASS responsive manager [320, 375, 425, 740, 741, 768, 1024, 1440]
+PASS responsive experiment [320, 375, 425, 740, 741, 768, 1024, 1440]
+PASS manager curves slider comparison
+PASS responsive admin [320, 375, 425, 740, 741, 768, 1024, 1440]
+PASS read-only admin and no page exceptions
+=== payui3 ===
+Chromium 156.0.8078.79
+PASS layouts send
+PASS layouts incoming
+PASS sender, recipient, channel, held status TX-49227
+PASS layouts flags
+PASS layouts simulator
+PASS employee and manager filters, low review, hover
+PASS layouts mixed
+PASS mixed batch, original fields, partial import and manual mapping
+PASS admin, no JS exceptions
+=== upgrade ===
+lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{'events': 1228, 'users': 29, 'tickets': 3, 'cases': 115, 'audit': 1294, 'concerns': 2, 'investigations': 131, 'notices': 4, 'updates': 6}
+Missing source channels 1226
+PASS archived data retained, channels shown 1228

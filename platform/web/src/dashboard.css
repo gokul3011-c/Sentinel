@@ -1,0 +1,407 @@
+/* Shared bell and notification centre */
+.bell.icon,
+.inboxButton.icon {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  margin-inline: 4px;
+}
+.bell.icon:hover,
+.inboxButton.icon:hover {
+  color: var(--accent);
+  background: var(--soft);
+}
+.bell i {
+  top: 1px;
+  right: 2px;
+  outline-color: var(--surface);
+}
+dialog:has(.notificationPanel) {
+  width: min(628px, 94vw);
+  overflow: hidden;
+  max-height: 90dvh;
+}
+dialog:has(.notificationPanel) > div {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+}
+dialog:has(.notificationPanel) .dlgHead {
+  border: 0;
+  padding: 21px 24px 14px;
+  flex-shrink: 0;
+}
+dialog:has(.notificationPanel) .dlgHead h2 {
+  font-size: 21px;
+  letter-spacing: -0.45px;
+}
+dialog:has(.notificationPanel) .dlgHead button {
+  background: var(--tint);
+  border-radius: 50%;
+}
+.notificationPanel {
+  --inset: 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 16px;
+  font-size: 15px;
+  color: var(--text);
+}
+.notificationSwitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--tint);
+  padding: 4px;
+  margin: 0 var(--inset) 8px;
+  border-radius: 12px;
+  gap: 4px;
+}
+.notificationSwitch button {
+  padding: 10px 6px;
+  color: var(--muted);
+  border-radius: 9px;
+  font-size: 14px;
+  gap: 8px;
+  min-height: 41px;
+  line-height: 1.25;
+}
+.notificationSwitch button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 1px 4px #17254520;
+}
+.notificationSwitch button span {
+  color: var(--accent);
+  background: var(--soft);
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+.notificationFeed {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--inset);
+  scroll-padding: 8px;
+  scrollbar-width: thin;
+}
+.notificationFeed:focus-visible,
+.feedRow:focus-visible {
+  outline-offset: -3px;
+}
+.feedHeading,
+.reviewShortcut,
+.feedFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.feedHeading {
+  padding: 15px 0 10px;
+  flex-wrap: wrap;
+}
+.feedHeading span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.feedFooter {
+  justify-content: center;
+  color: var(--accent);
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  padding: 17px 0 4px;
+  flex: none;
+}
+.feedFooter:hover {
+  text-decoration: underline;
+}
+.reviewShortcut {
+  background: var(--soft);
+  color: var(--accent);
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin: 10px 0 0;
+  width: 100%;
+  font-size: 14px;
+}
+.reviewShortcut svg:last-child {
+  margin-left: auto;
+}
+.notificationPanel .feedRow {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 17px 4px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto 18px;
+  column-gap: 16px;
+  row-gap: 8px;
+  text-align: left;
+  align-items: center;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+}
+.notificationPanel .caseRow {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) 83px 80px 18px;
+}
+.feedRow:hover {
+  background: var(--tint);
+}
+.feedText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.feedText b {
+  font-size: 15px;
+  font-weight: 650;
+}
+.feedText small,
+.notificationPanel .riskCaption {
+  font-size: 12.5px;
+  color: var(--muted);
+  display: block;
+  margin-top: 4px;
+}
+.notificationPanel .riskCaption {
+  margin-top: 0;
+  margin-bottom: 3px;
+}
+.notificationPanel .riskValue b {
+  font-size: 15px;
+}
+.feedRow .pill {
+  justify-self: start;
+}
+.feedRow .feedArrow {
+  grid-column: -2;
+  color: var(--muted);
+}
+.feedAmount {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.feedText em {
+  display: inline-block;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--accent);
+  font-weight: 700;
+  margin-left: 6px;
+  background: var(--soft);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.feedSymbol,
+.feedFlag {
+  color: var(--accent);
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+}
+.feedSymbol {
+  height: 36px;
+  width: 36px;
+  border-radius: 12px;
+}
+.feedFlag {
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.feedRow .positive {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.feedRow .negative {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.feedEmpty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 34px 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 620px) {
+  .notificationPanel {
+    --inset: 16px;
+  }
+  dialog:has(.notificationPanel) .dlgHead {
+    padding: 14px 16px 12px;
+  }
+  .notificationSwitch button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .notificationPanel .feedRow {
+    grid-template-columns: minmax(0, 1fr) auto 16px;
+    gap: 6px 10px;
+    padding: 15px 1px;
+  }
+  .feedSymbol {
+    display: none;
+  }
+  .feedRow .feedFlag {
+    grid-area: 2/1;
+    justify-self: start;
+  }
+  .feedRow .feedArrow {
+    grid-area: 1/-2/3/-1;
+  }
+  .notificationPanel .caseRow {
+    grid-template-columns: minmax(0, 1fr) auto 16px;
+  }
+  .caseRow .feedAmount {
+    grid-area: 1/2;
+    text-align: right;
+  }
+  .caseRow .pill {
+    grid-area: 2/1;
+  }
+  .caseRow .riskValue {
+    grid-area: 2/2;
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+  }
+  .caseRow .riskCaption {
+    margin: 0 3px 0 0;
+    font-size: 11px;
+  }
+  .caseRow .riskScale {
+    display: none;
+  }
+  .feedHeading {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .feedText b {
+    font-size: 14px;
+  }
+  .feedText small {
+    font-size: 12px;
+  }
+  .feedRow .feedText {
+    grid-column: 1;
+  }
+}
+@media (max-width: 380px) {
+  .notificationSwitch button {
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .personalTop .inboxButton.icon,
+  .bell.icon {
+    width: 32px;
+    height: 32px;
+    margin-inline: 0;
+  }
+  .notificationPanel .feedRow {
+    column-gap: 6px;
+  }
+  .notificationPanel .riskScale {
+    display: none;
+  }
+  .feedHeading span {
+    font-size: 12px;
+  }
+}
+/* Make the column hierarchy consistent for all transaction lists. */
+:root :is(.listing, .transactionData) thead th,
+.personal .payLine.payHead {
+  font-size: 16px;
+  font-weight: 750;
+  color: var(--text);
+  background: var(--tint);
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+:root :is(.listing, .transactionData) th {
+  padding-block: 15px;
+}
+.personal .payHead > span {
+  overflow-wrap: normal;
+}
+@media (min-width: 741px) and (max-width: 1280px) {
+  :root :is(.listing, .transactionData) thead th {
+    font-size: 15px;
+  }
+}
+@media (min-width: 741px) and (max-width: 1150px) {
+  .personal .payLine {
+    grid-template-columns: minmax(96px, 1fr) 1fr 1fr 0.72fr minmax(
+        72px,
+        0.86fr
+      ) minmax(96px, 1.1fr);
+  }
+}
+@media (max-width: 740px) {
+  .listing table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 14px 10px;
+    white-space: normal;
+  }
+  .listing tr td,
+  .listing tr td:nth-child(2),
+  .listing tr td:nth-child(3) {
+    order: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .listing td[data-label]:before,
+  .personal article.payLine > [data-label]:before,
+  .personal article.payLine .riskCaption {
+    content: attr(data-label);
+    display: block;
+    font-size: 15px;
+    line-height: 1.25;
+    font-weight: 750;
+    color: var(--text);
+    margin: 0 0 5px;
+    text-align: left;
+    white-space: normal;
+  }
+  .listing .riskCaption {
+    display: none;
+  }
+  .listing .person .avatar {
+    display: none;
+  }
+  .personal article.payLine {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 14px 10px;
+  }
+  .personal article.payLine > :is(div, span, strong):nth-child(n) {
+    grid-area: auto;
+    text-align: left;
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+  .personal article.payLine > [data-label]:before,
+  .personal article.payLine .riskCaption {
+    font-size: 16px;
+  }
+  .personal article.payLine .payChannel > span {
+    display: none;
+  }
+  .personal article.payLine .approval {
+    white-space: normal;
+    text-align: left;
+  }
+}

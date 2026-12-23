@@ -1,0 +1,11 @@
+services:
+  sentinel:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      BFI_DEMO: "1"
+    volumes:
+      - sentinel-demo:/app/data
+volumes:
+  sentinel-demo:

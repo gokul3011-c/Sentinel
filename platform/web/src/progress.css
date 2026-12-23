@@ -1,0 +1,191 @@
+dialog.wide:has(.detail .reviewSplit) {
+  width: min(1220px, 96vw);
+}
+.reviewSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.15fr);
+  gap: 16px;
+  align-items: start;
+  margin: 16px 0;
+}
+.reviewSplit .breakdown {
+  margin: 0;
+  justify-content: flex-start;
+}
+.reviewSplit .progressCard {
+  justify-content: flex-start;
+  --teal: #08796f;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dark"] .progressCard {
+  --teal: #68e4d1;
+}
+.progressCard .transferHead {
+  flex-wrap: wrap;
+}
+.progressCard .transferHead .liveTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  padding: 5px 10px;
+  background: var(--good-bg);
+  color: var(--good);
+  font-size: 12px;
+  font-weight: 700;
+}
+.progressCard .liveTag:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.progressCard .transferHead .delayed {
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+.flowSummary {
+  display: grid;
+  gap: 5px;
+  background: var(--tint);
+  border-radius: 9px;
+  padding: 12px;
+}
+.flowSteps {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.flowSteps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 13px;
+  padding-bottom: 22px;
+  --state: var(--muted);
+  --rail: var(--line);
+}
+.flowSteps li:last-child {
+  padding-bottom: 0;
+}
+.flowSteps li:not(:last-child):before {
+  content: "";
+  position: absolute;
+  background: var(--rail);
+  top: 32px;
+  bottom: 2px;
+  left: 14px;
+  width: 2px;
+}
+.flowNode {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--state);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 50%;
+  border: 2px solid var(--control);
+}
+.flowSteps [data-state="Done"] {
+  --state: var(--teal);
+  --rail: var(--teal);
+}
+.flowSteps [data-state="In progress"],
+.flowSteps [data-state="Retrying"] {
+  --state: var(--teal);
+}
+.flowSteps [data-state="In progress"] .flowNode,
+.flowSteps [data-state="Retrying"] .flowNode {
+  border-color: var(--state);
+  box-shadow: 0 0 0 4px var(--good-bg);
+}
+.flowSteps [data-state="Failed"] {
+  --state: var(--bad);
+}
+.flowSteps [data-state="Done"] .flowNode,
+.flowSteps [data-state="Failed"] .flowNode {
+  background: var(--state);
+  color: var(--surface);
+  border-color: var(--state);
+}
+.flowTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 8px;
+  flex-wrap: wrap;
+  margin: 4px 0;
+}
+.flowTitle span {
+  color: var(--state);
+  font-size: 12px;
+  font-weight: 700;
+}
+.flowSteps small,
+.flowRef,
+.flowSummary small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.flowSteps details {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.flowSteps summary {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.flowSteps .agentFinding {
+  padding: 8px 10px;
+  background: var(--tint);
+  margin-top: 5px;
+  border-radius: 7px;
+}
+@media (max-width: 900px) {
+  .reviewSplit {
+    grid-template-columns: 100%;
+  }
+  .flowSteps li {
+    padding-bottom: 14px;
+  }
+}
+@media (max-width: 450px) {
+  .flowSteps li {
+    gap: 9px;
+  }
+  .flowTitle {
+    font-size: 13px;
+  }
+  .progressCard .transferHead {
+    gap: 6px;
+  }
+}
+
+.flowSteps .agentFinding p {
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.flowSteps .agentFinding .flowTitle {
+  margin: 0;
+}
+.flowSteps .agentFinding[data-state="Waiting"],
+.flowSteps .agentFinding[data-state="Unavailable"] {
+  --state: var(--muted);
+}
+.flowSteps summary {
+  width: fit-content;
+  font-size: 13px;
+}
+.flowSteps .link {
+  margin-top: 6px;
+}

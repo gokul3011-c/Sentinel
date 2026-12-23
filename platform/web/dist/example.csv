@@ -1,0 +1,4 @@
+account,amount,recipient,channel
+A000,1850.50,R000,Mobile
+A001,2045,R001,Web
+A002,95000,R777,Branch

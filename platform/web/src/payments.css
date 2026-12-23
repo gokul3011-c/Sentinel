@@ -1,0 +1,285 @@
+.paymentField {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.paymentField input,
+.paymentField select {
+  width: 100%;
+  min-width: 0;
+}
+.formgrid:has(.paymentField) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.formgrid .paymentField:last-child {
+  grid-column: 1/-1;
+}
+.hintHead,
+.transferActions,
+.demoNote,
+.checkInline,
+.receipt div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.transferActions {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.hintHead {
+  position: relative;
+  gap: 3px;
+}
+.hintHead button {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+  border-radius: 50%;
+  padding: 0;
+}
+.hintHead button:hover,
+.hintHead button:focus-visible {
+  background: var(--soft);
+}
+.hintHead [role="tooltip"] {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  padding: 11px 13px;
+  color: white;
+  background: #142849;
+  z-index: 3;
+  font-size: 13px;
+  line-height: 1.45;
+  border-radius: 9px;
+  box-shadow: 0 5px 18px #121c372a;
+  pointer-events: none;
+}
+.paymentField:last-child .hintHead [role="tooltip"] {
+  top: auto;
+  bottom: 100%;
+}
+.demoNote,
+.receipt,
+.importTotals div {
+  background: var(--tint);
+  padding: 14px;
+  border-radius: 10px;
+}
+.sendMoney .demoNote {
+  font-size: 14px;
+  color: var(--muted);
+}
+.demoNote svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.sendMoney .receipt {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.receipt strong {
+  font-size: 29px;
+  color: var(--text);
+}
+.receipt div {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.credit {
+  color: #08796f;
+}
+[data-theme="dark"] .credit {
+  color: #68e4d1;
+}
+.paymentField select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.checkInline {
+  justify-content: flex-start;
+  cursor: pointer;
+}
+.mapGrid,
+.importTotals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+  gap: 12px;
+}
+.mapGrid label,
+.mapping,
+.sourceData,
+.importTotals div {
+  min-width: 0;
+}
+.mapping p,
+.mapGrid,
+.mapping small,
+.sourceData .scroll {
+  display: block;
+  margin: 14px 0;
+}
+.mapping .mapGrid {
+  display: grid;
+}
+.importTotals strong {
+  display: block;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+  margin-top: 5px;
+}
+.sourceData .scroll,
+.importResults {
+  max-height: 500px;
+  max-width: 100%;
+}
+.sourceData td,
+.sourceData th,
+.importResults td {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  min-width: 90px;
+  max-width: 245px;
+}
+.transactionData thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.listing td[data-label="Trigger"] {
+  white-space: normal;
+  max-width: 185px;
+}
+.listing .select {
+  min-width: 0;
+}
+@media (min-width: 741px) and (max-width: 1360px) {
+  .listing :is(th, td) {
+    padding-inline: 7px;
+  }
+  .listing th:first-child,
+  .listing td:first-child {
+    padding-left: 14px;
+  }
+  .listing .person .avatar {
+    display: none;
+  }
+  .listing td[data-label="Customer"] {
+    white-space: normal;
+    min-width: 90px;
+  }
+}
+@media (max-width: 740px) {
+  .transferActions {
+    width: 100%;
+  }
+  .transferActions button {
+    flex: auto;
+  }
+  .listing .filters .select {
+    flex: 1 1 140px;
+  }
+  .listing .filters .search {
+    width: 100%;
+  }
+  .personal .heading:has(.transferActions) {
+    align-items: flex-start;
+  }
+  .importTotals {
+    grid-template-columns: 1fr 1fr;
+  }
+  .importTotals strong {
+    font-size: 16px;
+  }
+  .importTotals div {
+    padding: 12px;
+  }
+  .formgrid:has(.paymentField) {
+    grid-template-columns: 100%;
+  }
+  .paymentField select,
+  .paymentField input {
+    font-size: 16px;
+  }
+  .hintHead button {
+    width: 34px;
+    height: 34px;
+  }
+  .heading .transferActions .primary {
+    width: auto;
+  }
+}
+@media (max-width: 1000px) {
+  .personal .heading:has(.transferActions) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+  .personal .heading .transferActions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .personal .heading p {
+    max-width: 65ch;
+  }
+  .personal .heading .transferActions button {
+    flex: 0 1 auto;
+    min-height: 42px;
+  }
+}
+@media (max-width: 500px) {
+  .personal .heading .transferActions button {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+  }
+  .personal .careNav {
+    grid-template-columns: 1.2fr 1fr 1fr 0.86fr;
+  }
+  .personal .careNav button {
+    font-size: 11px;
+    letter-spacing: -0.2px;
+  }
+}
+@media (max-width: 740px) {
+  .importResults table,
+  .importResults tbody {
+    display: block;
+  }
+  .importResults thead {
+    display: none;
+  }
+  .importResults tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+    border-top: 1px solid var(--line);
+    padding: 16px 4px;
+  }
+  .importResults tr td {
+    display: block;
+    border: none;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+  .importResults td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 15px;
+    font-weight: 750;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .importResults .riskCaption {
+    display: none;
+  }
+  .mapping input[type="checkbox"] {
+    flex-shrink: 0;
+  }
+}

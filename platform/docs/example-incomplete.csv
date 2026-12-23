@@ -1,0 +1,4 @@
+payer,amount,payee,method,note
+A004,825,R004,upi,food
+A002,,R002,Web
+A005,125,R005,,

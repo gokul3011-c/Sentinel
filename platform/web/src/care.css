@@ -1,0 +1,749 @@
+.personal main {
+  padding-top: 24px;
+  padding-bottom: 100px;
+}
+.hello {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
+}
+.careAlert {
+  margin-bottom: 14px;
+}
+.careGrid,
+.careFilters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.careFilters {
+  grid-template-columns: minmax(160px, 2fr) repeat(3, minmax(110px, 1fr));
+  align-items: end;
+}
+.careFilters > * {
+  min-width: 0;
+  width: 100%;
+}
+.advanced {
+  padding: 0 22px 16px;
+  font-size: 13px;
+}
+.advanced > div {
+  margin-top: 14px;
+}
+.compact .payLine {
+  padding-block: 9px;
+}
+.deskRow {
+  border-top: 1px solid var(--line);
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(82px, 0.5fr) minmax(140px, 1fr) 18px;
+  gap: 12px;
+  padding: 16px 4px;
+  align-items: center;
+  justify-items: start;
+  border-radius: 0;
+}
+.deskRow:hover {
+  background: var(--tint);
+}
+.deskRow small,
+.timeline small {
+  display: block;
+  font-weight: 400;
+  margin-top: 5px;
+}
+.timeline {
+  list-style: none;
+  margin: 0 0 0 8px;
+  padding: 0 0 0 22px;
+  border-left: 2px solid var(--control);
+}
+.timeline li {
+  position: relative;
+  padding-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.timeline li:before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: absolute;
+  left: -28px;
+  top: 4px;
+}
+.timeline p,
+.prose {
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.deviceEntry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+.deviceEntry .stack {
+  gap: 10px;
+}
+.deviceEntry > svg {
+  color: var(--accent);
+}
+.deviceEntry .outline {
+  font-size: 12px;
+}
+.skeleton {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.skeleton > div {
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(
+    105deg,
+    var(--line) 35%,
+    var(--surface) 50%,
+    var(--line) 65%
+  );
+  background-size: 220% 100%;
+}
+.skeleton > div:first-child {
+  height: 22px;
+  width: 38%;
+}
+.skeleton > div:last-child {
+  width: 64%;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100%;
+  }
+  to {
+    background-position: 0;
+  }
+}
+@keyframes careIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton > div {
+    animation: shimmer 1.6s infinite;
+  }
+  .shell main,
+  .personal .panel,
+  .detail > .assessmentCard,
+  .detail > .assessGrid,
+  dialog[open],
+  .timeline {
+    animation: careIn 0.18s ease-out;
+  }
+  button {
+    transition:
+      background 0.16s,
+      color 0.16s;
+  }
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 950px) {
+  .careFilters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 740px) {
+  .careNav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 0 3px env(safe-area-inset-bottom);
+    z-index: 9;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .careNav button {
+    font-size: 11px;
+    padding: 4px 0;
+    min-height: 65px;
+    flex-direction: column;
+    gap: 5px;
+    border-top: 3px solid transparent;
+    border-bottom: 0;
+    line-height: 1.15;
+  }
+  .careNav .ticketCount {
+    min-width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    font-size: 0;
+    padding: 0;
+    position: absolute;
+    top: 11px;
+    right: 23%;
+  }
+  .personal .heading {
+    align-items: start;
+  }
+  .personal .heading p {
+    max-width: 38ch;
+  }
+  .personal main {
+    padding-top: 22px;
+  }
+  .advanced {
+    padding: 0 14px 14px;
+  }
+  .deskRow {
+    grid-template-columns: minmax(0, 1fr) 22px;
+    gap: 8px;
+  }
+  .deskRow span {
+    grid-column: 1;
+  }
+  .deskRow > svg {
+    grid-area: 1/2/4/3;
+  }
+  .deviceEntry {
+    display: block;
+  }
+  .deviceEntry > svg {
+    margin-bottom: 9px;
+  }
+  .careGrid input {
+    width: 100%;
+  }
+  .personal button:not(.icon) {
+    min-height: 40px;
+  }
+  .personal .careNav button {
+    min-height: 68px;
+  }
+  .personal .filters {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 500px) {
+  .careGrid,
+  .careFilters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .careNav button {
+    font-size: 10.5px;
+  }
+  .personal .heading {
+    flex-wrap: wrap;
+  }
+  .personal .heading > div {
+    flex: 1;
+    min-width: 148px;
+  }
+  .personal .heading .outline {
+    font-size: 12px;
+  }
+}
+.staffReport {
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.staffReport input,
+.staffReport select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.staffReport summary {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.staffReport dt {
+  font-weight: 700;
+  text-transform: capitalize;
+  margin-top: 12px;
+}
+.staffReport dd {
+  margin: 5px 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.staffReport .plan {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.staffReport .plan b {
+  color: var(--accent);
+}
+.research {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.research .scroll {
+  width: 100%;
+  min-width: 0;
+  overflow: auto;
+}
+.research table {
+  white-space: nowrap;
+}
+.research svg,
+.research input {
+  width: 100%;
+  display: block;
+}
+.research input {
+  padding: 0;
+  accent-color: var(--accent);
+}
+.research .matrix {
+  max-width: 580px;
+}
+.curves > div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+@media (max-width: 760px) {
+  .curves {
+    grid-template-columns: 1fr;
+  }
+}
+.skeleton.chartLoad {
+  grid-template-columns: repeat(2, 1fr);
+}
+.skeleton.chartLoad > div {
+  height: 100px;
+  width: 100%;
+}
+.skeleton.chartLoad > div:last-child {
+  grid-column: 1/-1;
+  height: 210px;
+}
+.skeleton.storyLoad > div:nth-child(even) {
+  height: 84px;
+}
+@media (max-width: 880px) {
+  .research .metricCompare table,
+  .research .metricCompare tbody,
+  .research .metricCompare tr {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .research .metricCompare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .research .metricCompare tr {
+    margin-bottom: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .research .metricCompare td {
+    display: flex;
+    gap: 6px;
+    justify-content: space-between;
+    border: 0;
+    padding: 6px 12px;
+    white-space: normal;
+    height: auto;
+  }
+  .research .metricCompare td:first-child {
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--soft);
+    padding: 10px 12px;
+  }
+  .research .metricCompare td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+  }
+}
+
+.riskValue {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  gap: 3px;
+}
+.riskValue b {
+  color: var(--text);
+  font-weight: 700;
+}
+.riskScale,
+.riskCaption {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+.riskCaption {
+  display: none;
+}
+.riskValue.labeled {
+  display: block;
+  text-align: left;
+}
+.riskValue.labeled .riskCaption {
+  display: block;
+  margin-bottom: 3px;
+}
+.scoreCell .riskScale {
+  display: none;
+}
+.personal .filters {
+  flex-wrap: wrap;
+}
+.personal .customerRail {
+  visibility: visible;
+  transform: none;
+  transition: none;
+}
+@media (min-width: 741px) {
+  .personal {
+    --rail: clamp(182px, 18vw, 232px);
+    padding-left: var(--rail);
+  }
+  .personal .customerRail {
+    width: var(--rail);
+  }
+  .customerRail .lab {
+    margin-top: auto;
+  }
+  .personalTop .brand {
+    display: none;
+  }
+  .personal .personalTop .crumb {
+    display: flex;
+  }
+  .personalTop > div,
+  .personal main {
+    max-width: 1440px;
+    padding-inline: clamp(16px, 2vw, 36px);
+  }
+  .personal .payLine {
+    grid-template-columns: 1.35fr 1.15fr 1fr 0.9fr 145px;
+  }
+  .payLine > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .payLine .paymentIcon {
+    flex-shrink: 0;
+  }
+}
+@media (min-width: 741px) and (max-width: 1020px) {
+  .customerRail nav button {
+    padding: 0 9px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .customerRail .lab {
+    padding-inline: 4px;
+  }
+  .personal .payLine {
+    grid-template-columns: 1.2fr 1fr 0.85fr 0.77fr 119px;
+    padding-inline: 12px;
+    gap: 7px;
+    font-size: 12px;
+  }
+  .personal .approval {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  .personal .paymentIcon,
+  .personal .payLine .riskScale {
+    display: none;
+  }
+  .personal .filters {
+    padding-inline: 12px;
+  }
+  .personal .advanced {
+    padding-inline: 12px;
+  }
+  .personal .search {
+    flex: 1;
+    min-width: 185px;
+  }
+  .personal .heading p {
+    font-size: 13px;
+  }
+  .personal .deskRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .personal .deskRow > svg {
+    display: none;
+  }
+  .personal .careFilters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 741px) and (max-width: 1280px) {
+  .listing :is(th, td) {
+    padding-inline: 7px;
+  }
+  .listing :is(th, td):first-child {
+    padding-left: 14px;
+  }
+  .listing :is(th, td):last-child {
+    padding-right: 12px;
+  }
+  .listing td {
+    white-space: normal;
+  }
+  .listing td:first-child,
+  .listing .scoreCell {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 740px) {
+  .personal .customerRail {
+    display: contents;
+  }
+  .customerRail > .brand,
+  .customerRail > .lab,
+  .customerRail nav > small,
+  .personalTop .crumb {
+    display: none;
+  }
+  .personal .careNav {
+    margin: 0;
+  }
+  .personal .careNav button {
+    position: relative;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    color: var(--muted);
+  }
+  .personal .careNav button[aria-current="page"] {
+    background: var(--soft);
+    color: var(--accent);
+    box-shadow: none;
+    border-top-color: var(--accent);
+  }
+  .personal .careNav button svg {
+    color: currentColor;
+    flex-shrink: 0;
+  }
+  .payLine > .riskValue {
+    grid-area: 3/1;
+    margin-top: 4px;
+  }
+  .payLine .approval {
+    grid-area: 2/2/4;
+    align-self: center;
+  }
+  .listing .riskCaption,
+  .payLine .riskCaption {
+    display: inline;
+    margin-right: 3px;
+  }
+  .payLine .riskScale {
+    display: none;
+  }
+  .notice {
+    flex-wrap: wrap;
+  }
+}
+button[aria-busy="true"] {
+  position: relative;
+  cursor: progress;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button[aria-busy="true"]:not(.refresh)::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    bottom: 2px;
+    width: 76%;
+    height: 2px;
+    border-radius: 2px;
+    pointer-events: none;
+    background: currentColor;
+    opacity: 0;
+    animation: pendingLine 0.85s ease-in-out 0.18s infinite;
+  }
+  .refresh.spin svg {
+    animation-delay: 0.18s;
+  }
+}
+@keyframes pendingLine {
+  0% {
+    transform: scaleX(0.15);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+/* Customer typography is scoped so that the shared staff UI keeps its size.
+   Existing padding and compact-mode spacing remain unchanged. */
+.personal,
+.personal dialog {
+  font-size: 16px;
+}
+.personal h1 {
+  font-size: 31px;
+}
+.personal h2 {
+  font-size: 19px;
+}
+.personal h3 {
+  font-size: 17px;
+}
+.personal
+  :is(
+    .hello,
+    .payLine,
+    .deskRow,
+    .form p,
+    .personalTop .crumb,
+    .heading p,
+    .careAlert
+  ) {
+  font-size: 15px;
+}
+.personal
+  :is(
+    .careNav button,
+    .outline,
+    .primary,
+    .advanced,
+    label,
+    input,
+    select,
+    textarea,
+    summary,
+    .link,
+    .select,
+    .payLine .riskValue
+  ) {
+  font-size: 15px;
+}
+.personal
+  :is(
+    .payHead,
+    small,
+    .status,
+    .payLine .approval,
+    .appealLink,
+    .payLine .riskScale,
+    .payLine .riskCaption
+  ) {
+  font-size: 13px;
+}
+.personal .payChannel > span {
+  display: none;
+}
+@media (min-width: 741px) {
+  .personal .payLine {
+    grid-template-columns: 1.22fr 1.25fr 1fr 0.82fr 0.95fr minmax(144px, 1fr);
+  }
+  .personal .payLine > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .personal .payLine .approval {
+    white-space: normal;
+    text-align: left;
+  }
+}
+@media (min-width: 741px) and (max-width: 1150px) {
+  .personal .payLine {
+    grid-template-columns: 1fr 1.04fr 1fr 0.72fr 0.86fr minmax(98px, 1.1fr);
+    font-size: 13px;
+  }
+  .personal .payLine :is(.link, small, .riskValue),
+  .personal .careNav button {
+    font-size: 14px;
+  }
+  .personal .payLine .approval {
+    font-size: 12px;
+  }
+  .personal .paymentIcon,
+  .personal .payLine .riskScale {
+    display: none;
+  }
+  .personal .payLine .approval svg {
+    flex-shrink: 0;
+  }
+  .personal .payLine > div {
+    gap: 0;
+  }
+}
+@media (max-width: 740px) {
+  .personal .payLine {
+    font-size: 14px;
+  }
+  .personal .payLine > span:nth-child(2) {
+    font-size: 12px;
+  }
+  .personal .payLine .payChannel {
+    grid-area: 4/1/5/-1;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .personal .payChannel > span {
+    display: inline;
+  }
+  .personal .careNav button {
+    font-size: 12px;
+  }
+  .personal .heading h1 {
+    font-size: 25px;
+  }
+  .personal .heading p {
+    font-size: 14px;
+  }
+  .personal .payLine .approval {
+    font-size: 12px;
+  }
+  .personal .outline {
+    font-size: 14px;
+  }
+}
+@media (max-width: 400px) {
+  .personal .careNav button {
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+  }
+  .personal .heading h1 {
+    font-size: 22px;
+  }
+  .personal .heading .outline {
+    font-size: 13px;
+  }
+}
