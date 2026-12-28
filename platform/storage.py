@@ -196,7 +196,6 @@ def seed(c):
         ),
     ]:
         timeline.append((now - age, familiar(a, **kw)))
-    # Each example burst is backed by distinct payments at real offsets.
     for day in [0, 3, 6, 11, 18, 25]:
         a = list(profiles)[(2 + day) % len(profiles)]
         for step in range(1, 12):
@@ -207,7 +206,6 @@ def seed(c):
                 )
             )
     timeline.sort(key=lambda x: x[0])
-    # Assign synthetic channel metadata without advancing the scoring RNG.
     for index, (ts, e, r) in enumerate(seed_scores(timeline)):
         e = e.model_copy(
             update={"channel": ("Mobile", "Web", "ATM", "Branch", "Mobile")[index % 5]}
@@ -235,7 +233,6 @@ def init():
     with db() as c:
         c.execute("PRAGMA journal_mode=WAL")
         c.executescript(schema)
-        # Upgrade the role constraint on a backed-up working copy. Keep child FKs pointing at users.
         c.execute("PRAGMA foreign_keys=OFF")
         c.execute("BEGIN IMMEDIATE")
         existing = {
@@ -284,7 +281,6 @@ def init():
             )
         if not existing:
             seed(c)
-        # Give pre-upgrade declines an inbox entry once, without changing their history.
         c.execute("""INSERT OR IGNORE INTO notices(event_id,kind,created)
           SELECT c.event_id,'Fraud',COALESCE((SELECT MAX(ts) FROM audit
           WHERE event_id=c.event_id AND action='Fraud'),e.ts)
