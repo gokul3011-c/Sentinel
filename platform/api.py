@@ -291,7 +291,7 @@ def login(body: Login, req: Request, res: Response):
         ):
             log(c, "Anonymous", "Sign-in rejected")
         else:
-            # Reserve an attempt during authentication. Only failures consume the limit.
+           
             with lock:
                 if now in attempts.get(ip, []):
                     attempts[ip].remove(now)
@@ -377,7 +377,7 @@ def transfer(body: Transfer, key: UUID = request_key, u=customer):
         now = int(time.time())
         account = u["account"]
         stats = activity(account, past(c, account, now), now)
-        # Keep existing beneficiary features stable without using an account ID as an R code.
+      
         event = familiar(
             account,
             amount=body.amount,
@@ -438,7 +438,7 @@ def events(u=everyone):
 
 
 def record(body, key, u):
-    # Read the history and persist the score in one serialized transaction.
+   
     with db(True) as c:
         prior = c.execute(
             "SELECT id,payload FROM events WHERE actor=? AND request_key=?",
@@ -471,7 +471,7 @@ def create(body: TransactionInput, key: UUID = request_key, u=analyst):
 def as_of_activity(c, record):
     """Use only earlier IDs and dispositions already recorded at scoring time."""
     ts = record["ts"]
-    # Audit ordering prevents a later clearance from rewriting an earlier baseline.
+    
     rows = c.execute(
         """
         SELECT e.account,e.ts,e.amount,e.band,e.recipient,json_extract(e.payload,'$.hour') AS local_hour,
@@ -522,7 +522,7 @@ def recheck(i: int, u=staff):
 @app.get("/api/events/{i}")
 def detail(i: int, u=staff):
     with db() as c:
-        c.execute("BEGIN")  # Read case, replay and delivery state from one snapshot.
+        c.execute("BEGIN") 
         r = c.execute(
             """SELECT * FROM events e LEFT JOIN cases c ON e.id=c.event_id WHERE e.id=?""",
             (i,),
@@ -740,7 +740,7 @@ def resolve(ticket_id: int, body: Resolution, u=reviewers):
             "UPDATE cases SET status=?,owner=? WHERE event_id=?",
             (body.outcome, u["username"], event_id),
         )
-        # Keep historical status reconstruction compatible with the original audit vocabulary.
+       
         log(c, u["username"], body.outcome, event_id, reason)
         care.sync(c, event_id, body.outcome, u["username"])
         if body.outcome == "Cleared":
@@ -752,7 +752,7 @@ def resolve(ticket_id: int, body: Resolution, u=reviewers):
 
 @app.get("/api/reviews/completed")
 def completed(u=manager):
-    # Each decision is retained, including declines followed by an appeal.
+   
     with db() as c:
         return [
             dict(x) | {"name": profiles[x["account"]]["name"]}
