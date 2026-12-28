@@ -1,5 +1,3 @@
-"""Synthetic analysis. All money is integer paise. Tools have no external side effects."""
-
 import itertools
 import json
 from collections import Counter
@@ -184,7 +182,7 @@ def activity(account, rows, now):
     known = {ref["recipient"]}
     for row in trusted:
         totals[row["ts"] // 3600] += row["amount"]
-        keys = row.keys()  # sqlite3.Row iterates over values
+        keys = row.keys()  
         if "recipient" in keys:
             known.add(row["recipient"])
         if "local_hour" in keys and row["local_hour"] is not None:
@@ -295,9 +293,9 @@ def monitoring(tools, b):
     daily = stats["day"] / stats["daily"] if stats else 0
     gap = stats.get("gap_seconds")
     typical = stats.get("typical_gap", 3600 / b["rate"])
-    # Separate spacing from count. No previous payment means no spacing evidence.
+    
     frequency = 0 if gap is None else normalized(100 * (1 - gap / typical) / 0.95)
-    # Five-point steps keep a file preview stable as the clock advances.
+    
     frequency = 5 * int(frequency / 5 + 0.5)
     spend = stats.get("previous_hour_value", 0) + e.amount
     usual = stats.get("hourly_spend", b["median"] * b["rate"])
@@ -416,7 +414,7 @@ def follow_up(e, b, m, net):
     checks = {}
     novel = set(b["novel"])
     if {"device", "country"} <= novel:
-        # Preserve the original security rule independently of learned beneficiary trust.
+       
         checks["identity"] = (
             "ip" in novel or e.recipient != profiles[e.account]["recipient"]
         )
@@ -627,7 +625,7 @@ def burst(account, amounts):
     ]
     total = 0
     points = []
-    # A sandbox sequence uses equal spacing within one hour.
+   
     rows = []
     contexts = []
     for i, event in enumerate(events):
