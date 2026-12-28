@@ -1,5 +1,3 @@
-"""Role routing and recorded ticket replays. No run can change the original payment."""
-
 import json
 import time
 
@@ -21,7 +19,6 @@ def enforce(score, user, pending=False):
 def claimable(c, row):
     if row["status"] == "Open":
         return True
-    # Recover pre-upgrade assignments and disabled staff without stealing a live claim.
     return (
         row["status"] == "Review"
         and not c.execute(
@@ -64,8 +61,7 @@ def replay(run, event):
         result = engine.ticket_replay(inputs, stats, checkpoint)
         data = json.dumps({"score": result["score"], "trace": result["trace"]})
         status = "Done"
-    except Exception:  # noqa: BLE001 - preserve the failed stage for safe retry
-        # Never forward exception text or customer payloads to the client.
+    except Exception:
         data = None
         status = "Failed"
     with db(True) as c:
