@@ -159,7 +159,7 @@ def update(
     if notify:
         tell(c, item["username"], f"{ref} · {state}", ref)
         log(c, actor, "Customer ticket updated", item["event"], f"{ref} · {state}")
-        # One correlated change per open case when device evidence appears or is resolved.
+     
         if item["device"] and state in ("Submitted", "Resolved"):
             for case in c.execute(
                 """SELECT e.id FROM events e JOIN cases k ON k.event_id=e.id JOIN users u ON e.account=u.account
