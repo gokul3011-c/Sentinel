@@ -1,4 +1,4 @@
-"""End-to-end smoke and regression suite against a temporary demo server."""
+
 
 import os
 import re
