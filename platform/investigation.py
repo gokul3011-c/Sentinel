@@ -1,5 +1,3 @@
-"""Immutable review snapshots, written inside the case transaction. No external tools."""
-
 import json
 import time
 from datetime import datetime
@@ -13,7 +11,6 @@ VERSION = "investigation-2.7 / decision-2.7"
 
 
 def comparisons(c, e, signals):
-    """At report time only. Never insert these results into prediction features."""
     rows = c.execute(
         """SELECT p.id,p.amount,p.band,p.recipient,p.reason,p.evidence,k.status
       FROM events p JOIN cases k ON k.event_id=p.id
@@ -92,6 +89,7 @@ def plans(
             "Case closure",
         )
         return tasks
+
     if urgent or pending:
         add(
             "Prioritise specialist review",
@@ -103,6 +101,7 @@ def plans(
             "Human escalation",
             "Urgent" if urgent else "High",
         )
+
     if "device" in signals or logins:
         add(
             "Review device and sessions",
@@ -114,6 +113,7 @@ def plans(
             "Session protection",
             "High",
         )
+
     if amount or "country" in signals or reported:
         add(
             "Confirm the transfer",
@@ -137,6 +137,7 @@ def plans(
             "Payment verification",
             "High",
         )
+
     if conflict or limited or not tasks:
         add(
             "Collect independent evidence",
@@ -151,6 +152,7 @@ def plans(
             "Document a reason before approving or declining.",
             "Human review",
         )
+
     return tasks
 
 
@@ -159,78 +161,101 @@ def build(c, i, audit_id, now):
         "SELECT e.*,k.status FROM events e JOIN cases k ON k.event_id=e.id WHERE e.id=?",
         (i,),
     ).fetchone()
+
     data = json.loads(e["evidence"])
     payload = json.loads(e["payload"])
     novel = set(data.get("novel", []))
     historical = comparisons(c, e, novel)
+
     audit = [
         r[0]
         for r in c.execute(
             "SELECT id FROM audit WHERE event_id=? AND id<=? ORDER BY id", (i, audit_id)
         )
     ]
+
     pending = c.execute(
         "SELECT kind FROM tickets WHERE event_id=? AND outcome IS NULL", (i,)
     ).fetchone()
+
     state = pending[0] if pending else e["status"]
+
     tickets = c.execute(
         "SELECT ref,category,state,revision FROM concerns WHERE event=? ORDER BY submitted",
         (i,),
     ).fetchall()
+
     requests = [
         f"{r['ref']} {r['category']} ({r['state']}, revision {r['revision']})"
         for r in tickets
     ]
+
     security = c.execute(
         """SELECT count(DISTINCT d.id) FROM devices d JOIN users u ON u.username=d.username
     JOIN concerns t ON t.device=d.id WHERE u.account=? AND t.state NOT IN ('Closed','Resolved')""",
         (e["account"],),
     ).fetchone()[0]
+
     signins = c.execute(
         """SELECT count(*) FROM logins l JOIN devices d ON d.id=l.device
             JOIN users u ON u.username=d.username WHERE u.account=? AND l.created BETWEEN ? AND ?""",
         (e["account"], e["ts"] - 1800, e["ts"]),
     ).fetchone()[0]
+
     related = c.execute(
         "SELECT count(*) FROM events WHERE account=? AND recipient=? AND ts BETWEEN ? AND ? AND id<? AND score>=70",
         (e["account"], e["recipient"], e["ts"] - 86400, e["ts"], i),
     ).fetchone()[0]
+
     evidence = {x["id"]: x["finding"] for x in data["trace"]}
+
     if not {"E1", "E2", "E3", "E4", "E5"}.issubset(evidence):
         raise ValueError("Missing trace")
+
     evidence.update(
         E6=" / ".join(requests) or "No customer submission linked.",
         E7=f"{signins} successful portal sign-ins in the preceding 30 minutes. {security} open device concerns at report time. Portal browsers cannot be attributed to payment devices.",
         E8=f"{len(historical)} comparable prior cases. {related} other high-risk transfers to this recipient in the preceding day.",
         E9=f"Case state {state}. Audit #{audit_id}.",
     )
+
     limited = (data.get("activity") or {}).get("basis") != "personal" or (
         data.get("activity") or {}
     ).get("samples", 0) < 5
+
     counter = []
+
     if "recipient" not in novel:
         counter.append("Recipient appears familiar (E1).")
+
     if "device" not in novel:
         counter.append("Payment device matches reference (E1).")
+
     if any(h["outcome"] == "Cleared" for h in historical):
         counter.append(
             "Comparable alert previously cleared, possible false positive (E8)."
         )
+
     if any(t["category"] == "Appeal" for t in tickets):
         counter.append("Customer asserts authorisation (E6). Verify independently.")
+
     if tickets and e["score"] < 70:
         counter.append("Customer concern despite below-threshold score (E4, E6).")
+
     high_value = e["amount"] >= 6 * data["median"]
+
     urgent = (
         e["score"] >= 90
         or (security and "device" in novel)
         or ("device" in novel and high_value and "country" in novel)
     )
+
     closed = (
         not pending
         and e["status"] in ("Cleared", "Fraud")
         and all(t["state"] in ("Closed", "Resolved") for t in tickets)
     )
+
     reason = (
         "Recorded human decision. Reopen issues through authorised review."
         if closed
@@ -249,6 +274,7 @@ def build(c, i, audit_id, now):
             if x
         )
     )
+
     tasks = plans(
         urgent,
         novel,
@@ -262,13 +288,17 @@ def build(c, i, audit_id, now):
         reason,
         manager_review=bool(pending and e["score"] >= 90),
     )
+
     if not all(set(t["evidence"]) <= evidence.keys() for t in tasks):
         raise ValueError("Unverified plan")
+
     history = [
         f"{h['source']} {h['outcome']} · {h['matches']}/5 shared ({', '.join(h['same'])}). Differences: {', '.join(h['different']) or 'none on these dimensions'}."
         for h in historical
     ]
+
     summary = f"{state} · Initial score in the {e['band'].lower()} band. {e['reason']}. {tasks[0]['action']}. {len(counter)} counter-indicators and {len(history)} historical matches. {tasks[0]['confidence']} recommendation confidence."
+
     fields = {
         "Investigation": f"INV-{i:05}",
         "Case": f"CASE-{i:05}",
@@ -298,6 +328,7 @@ def build(c, i, audit_id, now):
         "Versions": VERSION + " / " + data["version"],
         "Audit records": ", ".join(f"#{n}" for n in audit),
     }
+
     return {
         "available": True,
         "fields": fields,
@@ -310,10 +341,12 @@ def build(c, i, audit_id, now):
 def capture(c, i, audit_id):
     if not c.execute("SELECT 1 FROM cases WHERE event_id=?", (i,)).fetchone():
         return
+
     now = int(time.time())
+
     try:
         report = build(c, i, audit_id, now)
-    except Exception:  # noqa: BLE001 - preserve case, expose no exception text
+    except Exception:
         report = {
             "available": False,
             "fields": {
@@ -323,6 +356,7 @@ def capture(c, i, audit_id):
             "plans": [],
             "evidence": {},
         }
+
     c.execute(
         "INSERT OR IGNORE INTO investigations(event,audit_id,created,report) VALUES(?,?,?,?)",
         (i, audit_id, now, json.dumps(report)),
@@ -333,8 +367,10 @@ def bootstrap(c):
     for (
         i,
         a,
-    ) in c.execute("""SELECT k.event_id,max(a.id) FROM cases k JOIN audit a ON a.event_id=k.event_id
-        WHERE NOT EXISTS(SELECT 1 FROM investigations WHERE event=k.event_id) GROUP BY k.event_id""").fetchall():
+    ) in c.execute(
+        """SELECT k.event_id,max(a.id) FROM cases k JOIN audit a ON a.event_id=k.event_id
+        WHERE NOT EXISTS(SELECT 1 FROM investigations WHERE event=k.event_id) GROUP BY k.event_id"""
+    ).fetchall():
         capture(c, i, a)
 
 
@@ -358,10 +394,13 @@ def install(app, staff):
                 "SELECT report FROM investigations WHERE event=? ORDER BY id DESC LIMIT 1",
                 (i,),
             ).fetchone()
+
             if not last:
                 raise HTTPException(404, "Report unavailable.")
+
             if not json.loads(last[0])["available"]:
                 log(c, u["username"], "Analysis retry", i)
+
         return {"ok": True}
 
     @app.get("/api/reports/{report_id}/pdf")
@@ -372,17 +411,23 @@ def install(app, staff):
             r = c.execute(
                 "SELECT event,report FROM investigations WHERE id=?", (report_id,)
             ).fetchone()
+
         if not r:
             raise HTTPException(404, "Report unavailable.")
+
         data = json.loads(r["report"])
         doc = Document("Investigation report", f"INV-{r['event']:05}-V{report_id}")
+
         for section in [data["fields"], data["evidence"], *data["plans"]]:
             for k, v in section.items():
                 doc.line(k.capitalize() if k.islower() else k, True)
                 doc.line(", ".join(v) if isinstance(v, list) else v)
+
         out = doc.deliver()
+
         with db(True) as c:
             log(c, u["username"], "Investigation exported", note=doc.ref)
+
         return out
 
     @app.get("/api/staff-alerts")
@@ -390,9 +435,11 @@ def install(app, staff):
         with db() as c:
             return [
                 dict(r)
-                for r in c.execute("""SELECT a.id,a.ts,a.action,a.event_id,i.id AS report,
+                for r in c.execute(
+                    """SELECT a.id,a.ts,a.action,a.event_id,i.id AS report,
                  json_extract(i.report,'$.available') AS available FROM audit a
                  LEFT JOIN investigations i ON i.audit_id=a.id
                  WHERE a.action IN ('Review','Case opened','Escalated to bank manager','Customer ticket updated',
-                 'Customer reported transaction','Cleared','Fraud','Analysis retry','Device evidence updated','Ticket checks done','Ticket checks failed') ORDER BY a.id DESC LIMIT 15""")
+                 'Customer reported transaction','Cleared','Fraud','Analysis retry','Device evidence updated','Ticket checks done','Ticket checks failed') ORDER BY a.id DESC LIMIT 15"""
+                )
             ]
