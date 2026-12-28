@@ -1,4 +1,3 @@
-
 FROM node:22-bookworm-slim AS web
 COPY web/ /ui/
 RUN cd /ui && npm ci --no-fund --no-audit && npm run build
