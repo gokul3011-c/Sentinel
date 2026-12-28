@@ -49,8 +49,6 @@ CREATE TABLE IF NOT EXISTS notices (
  created INTEGER NOT NULL, read_at INTEGER,
  UNIQUE(event_id,kind)
 );
-
--- Separate registrations from bearer sessions. Old sessions remain valid until expiry.
 CREATE TABLE IF NOT EXISTS devices (
  id INTEGER PRIMARY KEY, username TEXT NOT NULL REFERENCES users(username),
  fingerprint TEXT NOT NULL, browser TEXT NOT NULL, os TEXT NOT NULL,
@@ -92,8 +90,6 @@ CREATE TABLE IF NOT EXISTS evaluations (
  version TEXT PRIMARY KEY, created INTEGER NOT NULL, result TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS resolved_by_owner ON cases(status,event_id);
-
--- Immutable payment evidence stays in events. These are ticket replay attempts.
 CREATE TABLE IF NOT EXISTS review_runs (
  id INTEGER PRIMARY KEY, event INTEGER NOT NULL REFERENCES cases(event_id),
  ref TEXT NOT NULL REFERENCES concerns(ref), started REAL NOT NULL, updated REAL NOT NULL,
@@ -102,8 +98,6 @@ CREATE TABLE IF NOT EXISTS review_runs (
  timings TEXT NOT NULL DEFAULT '[]', result TEXT
 );
 CREATE INDEX IF NOT EXISTS runs_by_event ON review_runs(event,id);
-
--- One outgoing event, one recipient projection and a shared review decision.
 CREATE TABLE IF NOT EXISTS transfers (
  event_id INTEGER PRIMARY KEY REFERENCES events(id),
  payee TEXT NOT NULL REFERENCES users(username)
