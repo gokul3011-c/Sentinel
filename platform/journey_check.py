@@ -1,5 +1,3 @@
-"""End-to-end smoke and regression suite against a temporary demo server."""
-
 import os
 import shutil
 import socket
@@ -332,7 +330,6 @@ def check(base):
         def failure(route):
             route.fulfill(status=503, body="private stack trace")
 
-        # Keep the outage active through any background polling until Retry.
         u.route("**/api/hub", failure)
         click(u, "Refresh transactions")
         expect(u.get_by_role("alert")).to_contain_text("Please try again")
@@ -347,7 +344,6 @@ def check(base):
             held.append(route)
 
         def release_hub():
-            # Wait for Chromium to dispatch the intercepted request, even on a busy host.
             for _ in range(100):
                 if held:
                     held.pop().continue_()
@@ -358,7 +354,6 @@ def check(base):
         refresh = button(u, "Refresh transactions")
         for motion in ["reduce", "no-preference"]:
             u.emulate_media(reduced_motion=motion)
-            # Changing the OS motion setting can re-enable the panel entrance.
             u.locator(".deskRow").first.evaluate("""row=> Promise.all(
                 row.closest(".panel").getAnimations().map(a=>a.finished))""")
             top = u.locator(".deskRow").first.bounding_box()["y"]
