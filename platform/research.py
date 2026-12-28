@@ -1,5 +1,3 @@
-"""Offline experiment. No candidate is ever loaded by the payment service."""
-
 import json
 import time
 from collections import Counter
@@ -218,7 +216,6 @@ def experiment(folder):
     cut = best["threshold"]
     path = Path(folder)
     path.mkdir(parents=True, exist_ok=True)
-    # Only reload the file produced locally by this process.
     file = path / "candidate.joblib"
     joblib.dump({"model": model, "threshold": cut, "features": NAMES}, file)
     revived = joblib.load(file)
@@ -243,7 +240,6 @@ def experiment(folder):
                 key=lambda x: -x[1],
             )
         )
-    # No access to test records before the operating point and estimator are fixed.
     x, test, base, categories = dataset("test")
     scores = estimate(revived["model"], x, base)
     hold = evaluate(test, scores, cut, categories)
