@@ -1,5 +1,3 @@
-"""Validate synthetic payment files and apply them atomically in file order."""
-
 import csv
 import hashlib
 import io
@@ -347,15 +345,11 @@ def ingest(batch, actor):
             }
             for e, r in zip(events, scores, strict=True)
         ]
-        # The clock can advance between preview and commit. Bind the preceding
-        # event time and scored results, not the continuously increasing gap.
         stable = []
         seen = set()
         for event, ctx in zip(events, contexts, strict=True):
             inputs = ctx.copy()
             gap = inputs.pop("gap_seconds")
-            # An earlier row in this preview is simultaneous with the current one.
-            # Bind the real previous timestamp on each account's first row only.
             inputs["previous_ts"] = (
                 "in batch"
                 if event.account in seen
