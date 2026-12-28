@@ -1,4 +1,4 @@
-"""Fixed-layout statements and staff case records. Money stays in integer paise."""
+
 
 import io
 import textwrap
